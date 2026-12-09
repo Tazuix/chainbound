@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainbound – Kartendatenbank</title>
+<meta name="claude:search" content="Kartendatenbank des Sammelkartenspiels Chainbound im Stil einer Karten-Wiki: Themendecks wie Azurstern, Glutfunken, Rissbund, Sturmjungfern und der Entwurf Nullspule mit allen Karten nach Monster, Extra-Deck und Zauber, eigene Seite je Karte mit Effekt, Werten und verwandten Karten. Dazu die fünf Startdecks, die Arenen und Menübilder, dunkel mit Gold.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="description" content="Alle Karten, Themendecks, Startdecks, Arenen und Menüs des Sammelkartenspiels Chainbound.">
+<meta property="og:title" content="Chainbound – Kartendatenbank">
+<meta property="og:description" content="Alle Karten, Themendecks, Startdecks, Arenen und Menüs des Sammelkartenspiels Chainbound.">
+<meta property="og:image" content="https://tazuix.github.io/chainbound/thumb.jpg">
+<meta property="og:url" content="https://tazuix.github.io/chainbound/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: eine Karten-Datenbank wie ein Nachschlagewerk – ruhig, dunkel, die Karten leuchten
+   IDEA: Wiki eines Sammelkartenspiels: Seitenleiste, Themen-Seiten, eine Seite je Karte
+   PICTURE: die Karten selbst – groß auf der Kartenseite, gruppiert auf der Themenseite
+   COLOUR and TYPE: fast Schwarz #07080f, Paneele #11142a, Gold #d9b765, Cyan #6fd6e8; Cinzel + Barlow Semi Condensed
+   LAYOUT: Seitenleiste links, Inhalt mittig, Infospalte rechts; unter 900px Leiste oben */
+:root{color-scheme:dark;--bg:#07080f;--p:#11142a;--p2:#181c38;--ink:#ecebf4;--mute:#9b9cba;--gold:#d9b765;--cy:#6fd6e8;--line:#252a52;--gr:#1f5e4f;--or:#6b4a1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Barlow Semi Condensed",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--cy);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside.nav{position:sticky;top:0;height:100vh;overflow-y:auto;background:#0b0d1a;border-right:1px solid var(--line);padding:18px 12px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 10px 18px;font:700 20px Cinzel,serif;color:#fff;letter-spacing:.08em}
+.logo{flex:none}.logo svg{flex:none}
+.nav h6{margin:16px 10px 6px;font:600 13px "Barlow Semi Condensed";color:var(--mute)}
+.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:var(--ink);font-weight:500;min-height:40px}
+.nav a:hover{background:var(--p);text-decoration:none}
+.nav a.on{background:var(--p2);color:var(--gold)}
+.nav .rund{width:26px;height:26px}
+.rund{border-radius:50%;background-size:250%;background-position:50% 32%;background-repeat:no-repeat;flex:none;box-shadow:0 0 0 1px var(--line)}
+main{padding:22px max(3vw,16px) 60px;max-width:1360px;width:100%}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.such{position:relative;flex:1;max-width:520px}
+.such input{width:100%;min-height:44px;padding:8px 14px 8px 40px;border-radius:10px;border:1px solid var(--line);background:var(--p);color:var(--ink);font:16px "Barlow Semi Condensed"}
+.such svg{position:absolute;left:13px;top:13px}
+.treffer{position:absolute;left:0;right:0;top:48px;z-index:9;background:var(--p);border:1px solid var(--line);border-radius:10px;max-height:60vh;overflow:auto;display:none}
+.treffer.on{display:block}
+.treffer a{display:flex;gap:10px;align-items:center;padding:6px 10px;color:var(--ink)}
+.treffer a:hover,.treffer a.sel{background:var(--p2);text-decoration:none}
+.treffer img{width:30px;height:42px;object-fit:cover;border-radius:3px}
+.treffer small{color:var(--mute);display:block}
+.krumen{font-size:14px;color:var(--mute);margin-bottom:10px}.krumen a{color:var(--mute)}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{min-height:36px;padding:4px 14px;border-radius:8px;border:0;background:var(--p2);color:var(--mute);font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#16120a}
+.kopf{display:flex;gap:22px;align-items:center;margin-bottom:22px}
+.kopf .rund{width:116px;height:116px;box-shadow:0 0 0 2px var(--gold),0 8px 30px rgba(0,0,0,.6)}
+.kopf h1{font-size:clamp(30px,4vw,44px)}
+.kopf .unter{color:var(--mute);font-style:italic;margin:4px 0 10px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--p2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;color:var(--gold)}
+.kopf p{margin:10px 0 0;color:var(--mute);max-width:62ch}
+.dreier{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.leiste{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.knopf{display:inline-grid;place-items:center;min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--p);cursor:pointer;padding:0 10px;color:var(--ink)}
+.knopf:hover{text-decoration:none;border-color:var(--gold)}
+.knopf[aria-pressed=true]{background:var(--p2);border-color:var(--gold);color:var(--gold)}
+select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--p);color:var(--ink);font:16px "Barlow Semi Condensed";padding:0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:var(--p);color:var(--ink);font-weight:500;cursor:pointer}
+.chip small{color:var(--mute);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#16120a}.chip[aria-pressed=true] small{color:#3d3216}
+.gruppe h3{font:700 17px "Barlow Semi Condensed";margin:18px 0 10px}.gruppe h3 span{color:var(--mute);font-weight:500;margin-left:6px}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.raster.gross{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.k{position:relative;display:block;border-radius:6px;transition:transform .15s}
+.k:hover{transform:translateY(-3px);text-decoration:none}
+.k img{display:block;width:100%;height:auto;aspect-ratio:600/838;object-fit:cover;border-radius:6px;background:var(--p);box-shadow:0 4px 14px rgba(0,0,0,.55)}
+.k i{position:absolute;top:4px;right:4px;font:700 13px/1 Cinzel,serif;font-style:normal;background:var(--gold);color:#16120a;border-radius:10px;padding:4px 7px}
+.k b.ent{position:absolute;left:4px;bottom:4px;font:700 11px/1 'Barlow Semi Condensed';background:#6fd6e8;color:#041418;border-radius:4px;padding:3px 5px;letter-spacing:.02em}.k span{display:block;margin-top:5px;font-size:14px;color:var(--mute);line-height:1.25}
+table.liste{width:100%;border-collapse:collapse}
+.liste th{text-align:left;color:var(--mute);font-weight:500;font-size:14px;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.liste td{padding:5px 8px;border-bottom:1px solid #161a36;vertical-align:middle}
+.liste tr.z:hover{background:var(--p)}
+.liste .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.liste img{width:34px;height:47px;object-fit:cover;border-radius:3px;display:block}
+.liste a{color:var(--ink);font-weight:600}
+.seite h4{font:700 15px "Barlow Semi Condensed";margin:0 0 10px}
+.box{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:18px}
+.zeile{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);color:var(--ink)}
+.zeile:last-child{border:0}.zeile:hover{text-decoration:none;background:var(--p2)}
+.zeile .rund{width:30px;height:30px}.zeile small{display:block;color:var(--mute);font-size:13px}
+.zeile b{font-weight:600}.zeile em{margin-left:auto;font-style:normal;color:var(--mute);font-size:13px}
+.kseite{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,330px);gap:28px;align-items:start}
+.kbild img{width:100%;border-radius:12px;box-shadow:0 0 50px rgba(111,214,232,.16),0 10px 30px rgba(0,0,0,.6);cursor:zoom-in;display:block}
+.anz{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px;text-align:center}
+.anz div{font-size:12px;color:var(--mute);line-height:1.2}.anz b{display:grid;place-items:center;height:34px;margin-top:3px;border-radius:6px;background:var(--p);font:700 15px Cinzel,serif;color:var(--mute)}
+.anz b.ja{background:var(--gr);color:#d9fff2}
+.hinw{background:rgba(111,214,232,.12);border:1px solid #2f6f78;border-radius:10px;padding:10px 12px;margin:0 0 14px;color:#cfeff4}.hinw b{color:var(--cy)}.ktext h1{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.ktext .typ{color:var(--cy);margin-bottom:12px}
+.eff{font-size:17px;line-height:1.6}
+.eff p{margin:0 0 8px}
+.eff .b{background:var(--gr);border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.eff .c{background:var(--or);border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.eff .m{color:var(--gold);font-weight:600}
+.legende{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:6px 0 18px}
+.legende span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--gr)}
+.legende span.c::before{background:var(--or)}
+.werte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;border-top:1px solid var(--line);padding-top:16px}
+.werte div small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+.werte div b{font-size:18px;font-weight:600}
+.streifen{position:relative;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;margin-top:8px}
+.streifen .k{flex:0 0 76px;scroll-snap-align:start}
+.streifen .k.akt img{outline:2px solid var(--gold);outline-offset:1px}
+.vorzur{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.thema{display:block;background:var(--p);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);transition:border-color .15s}
+.thema:hover{border-color:var(--gold);text-decoration:none}
+.thema .o{display:flex;gap:12px;align-items:center}.thema .rund{width:54px;height:54px}
+.thema h3{font-size:20px}.thema small{color:var(--mute)}
+.thema .f{display:flex;margin-top:14px;padding-left:10px}
+.thema .f img{width:64px;aspect-ratio:600/838;object-fit:cover;border-radius:5px;margin-left:-10px;box-shadow:-4px 4px 12px rgba(0,0,0,.6)}
+.hero{position:relative;border-radius:16px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;margin-bottom:28px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,15,.94) 0%,rgba(7,8,15,.78) 45%,rgba(7,8,15,.2) 100%)}
+.hero div{position:relative;z-index:1;padding:24px}
+.hero h1{font-size:clamp(38px,6vw,68px);color:#fff;letter-spacing:.04em}
+.hero p{margin:6px 0 0;color:#d6d4e6;max-width:60ch}
+.zahlen{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px}
+.zahlen b{display:block;font:700 28px/1 Cinzel,serif;color:var(--gold)}.zahlen span{color:var(--mute);font-size:14px}
+.abschn{margin:34px 0 14px;font-size:clamp(22px,3vw,28px);color:var(--gold)}
+.titel{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.buehne img{width:100%;display:block;border-radius:12px;aspect-ratio:16/9;object-fit:cover;background:#05060e;cursor:zoom-in}
+.buehne p{color:var(--mute);margin:10px 0 0}
+.ansichten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+.ansichten button{all:unset;cursor:pointer;display:block;border-radius:8px}
+.ansichten img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid transparent;display:block}
+.ansichten button[aria-pressed=true] img{border-color:var(--gold)}
+.ansichten span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.ansichten button:focus-visible{outline:2px solid var(--cy)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.mgrid button{all:unset;cursor:zoom-in;display:block;border-radius:12px}
+.mgrid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.mgrid b{display:block;font-family:Cinzel,serif;margin-top:8px}.mgrid span{color:var(--mute);font-size:15px}
+.mgrid button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.leer{color:var(--mute);padding:30px 0}
+.bv{position:fixed;inset:0;z-index:30;background:rgba(4,5,12,.97);display:none;place-items:center;padding:56px 12px 12px}
+.bv.on{display:grid}
+.bv img{max-width:100%;max-height:calc(100vh - 120px);border-radius:10px;display:block;margin:0 auto}
+.bv p{text-align:center;color:var(--mute);margin:10px 0 0}
+.bv .bar{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.bv .x{position:fixed;top:12px;right:12px}
+.rk{min-width:44px;min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--p);font-size:20px;cursor:pointer}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:50px;padding-top:18px}
+@media(max-width:1180px){.kseite{grid-template-columns:minmax(0,260px) minmax(0,1fr)}.kseite>.seite{grid-column:1/-1}.dreier{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside.nav{position:sticky;top:0;z-index:10;height:auto;display:flex;gap:4px;overflow-x:auto;padding:6px 8px;border-right:0;border-bottom:1px solid var(--line)}
+ .nav h6{display:none}.logo{padding:4px 10px 4px 2px;font-size:16px}.nav a{flex:none;white-space:nowrap}}
+@media(max-width:680px){.kseite{grid-template-columns:minmax(0,1fr)}.kbild{max-width:320px;margin:0 auto;width:100%}.kopf{gap:14px}.kopf .rund{width:78px;height:78px}.raster{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.raster.gross{grid-template-columns:repeat(2,minmax(0,1fr))}.ansichten{grid-template-columns:repeat(3,minmax(0,1fr))}.mgrid{grid-template-columns:minmax(0,1fr)}.liste .aus{display:none}.liste td,.liste th{padding:5px 4px}}
+@media(prefers-reduced-motion:reduce){.k,.thema{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="nav" id="nav" aria-label="Navigation"></aside>
+<main>
+  <div class="top"><div class="such"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b9cba" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input type="search" id="q" placeholder="Karte suchen …" aria-label="Karte suchen" autocomplete="off"><div class="treffer" id="treffer" role="listbox"></div></div></div>
+  <div id="view"><p class="leer">Karten werden geladen …</p></div>
+  <footer>Chainbound · eigenes Kartenspiel · Stand Dezember 2026 (Bau 83). Alle Bilder stammen aus dem Spiel.</footer>
+</main>
+</div>
+<div class="bv" id="bv" role="dialog" aria-modal="true" aria-label="Bildansicht">
+  <button class="rk x" id="bvzu" aria-label="Schließen">✕</button>
+  <div><img id="bvimg" alt=""><p id="bvt"></p><div class="bar"><button class="rk" id="bvp" aria-label="Vorheriges Bild">‹</button><button class="rk" id="bvx" aria-label="Nächstes Bild">›</button></div></div>
+</div>
+
+<script src="daten.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const THEMEN=[
+ {d:'Azurstern',s:'azurstern',cov:'asteria',txt:'Kriegerinnen des Azursterns aus allen Elementen. Viele Schnellzauber und Manöver, mit denen die Nexus-Formen im passenden Moment ins Spiel springen.'},
+ {d:'Glutfunken',s:'glutfunken',cov:'ignis',txt:'Kleine Feuer-Bestien und Feuergeister. Schwach allein, aber sie holen sich gegenseitig ins Spiel und wachsen zum Herzfeuer Ignis zusammen.'},
+ {d:'Rissbund',s:'rissbund',cov:'orion_weltenbrecher',txt:'Finsternis-Krieger und Mystiker, die zwischen den Welten wandern – mit Friedhof und Verbannungszone als zweiter Hand.'},
+ {d:'Sturmjungfern',s:'sturmjungfern',cov:'sturmjungfern_thalara',txt:'Geflügelte Bestien des Windes. Sie greifen vom Himmelstempel aus an, wechseln Flügel und kehren zur Formation zurück.'},
+ {d:'Nullspule',s:'nullspule',cov:'nullspule_voltrax',ent:1,txt:'Maschinendrachen aus Silber und Kupferspulen. Kleine Drohnen docken als Module an große Drachen an und lösen beim Abkoppeln ihre eigenen Effekte aus. Dieses Deck ist ein Entwurf und noch nicht im Spiel.'},
+ {d:'Neutral',s:'neutral',cov:'aetherion',txt:'Karten ohne Thema, die in jedes Deck passen: starke Einzelmonster, Schutz- und Zerstörungszauber.'},
+ {d:'Spielmarken',s:'spielmarken',cov:'token_irrlicht',txt:'Spielmarken, die durch Karteneffekte entstehen. Sie kommen nicht ins Deck.'}];
+const GRUPPEN=[['Monster',c=>c.a==='Monster'],['Extra-Deck',c=>c.a==='Nexus'],['Zauber',c=>/zauber/i.test(c.a)],['Spielmarken',c=>c.a==='Spielmarke']];
+const ART_ORD=['Monster','Nexus','Zauber','Schnellzauber','Feldzauber','Dauerzauber','Spielmarke'];
+const ATTR={LICHT:'Licht',FINSTERNIS:'Finsternis',WIND:'Wind',FEUER:'Feuer',ERDE:'Erde',WASSER:'Wasser',NATUR:'Natur'};
+const ARENEN=[['weltenriss','Weltenriss','Kristallhöhle im Riss zwischen den Welten'],['mondtempel','Mondtempel','Tempelruine unter dem Vollmond'],['orbitalnexus','Orbitalnexus','Raumstation über dem Planeten'],['wurzelherz','Wurzelherz','Uralter Wald um ein leuchtendes Wurzelherz'],['ruinenhain','Ruinenhain','Verwilderte Ruinen im Hain']];
+const ANSICHTEN=[['duell','Duell','Laufendes Duell: Monster und Zauber liegen, die Hand ist unten.'],['detail','Kartendetail','Eine Karte ist angewählt – links steht ihr Effekt.'],['friedhof','Friedhof','Der Friedhof eines Spielers ist aufgeklappt.'],['leer','Leeres Feld','Duellbeginn mit dem Fenster zum Phasenwechsel.'],['art','Artwork','Das reine Spielfeld-Bild ohne Karten und Bedienelemente.']];
+const MENUS={splash:['Titelbild','Der Startbildschirm des Spiels.'],home:['Übersicht','Die Startseite nach dem Titel.'],duellmenue:['Spielmodus wählen','Bot-Match, Zufalls-Duell, Story, Tutorial, 2 Spieler und Online.'],modi_story:['Story','Die Kampagne mit ihren Kapiteln.'],decks:['Decks','Die eigenen Decks verwalten.'],style:['Aussehen','Kartenhülle, Deckbox und Begleiter wählen.'],monstersammlung:['Sammlung: Monster','Karten durchsehen und ins Deck legen.'],nexussammlung:['Sammlung: Extra-Deck','Die Nexus-Monster für das Extra-Deck.'],decksel:['Deck wählen','Vor dem Bot-Match die Decks aussuchen.'],arenasel:['Arena wählen','Die Arena für das Duell aussuchen.'],shop:['Shop','Booster der Themendecks.'],sleeves:['Kartenhüllen','Die Hüllen im Shop.'],pack:['Booster öffnen','Neue Karten aufdecken.'],settings:['Einstellungen','Grafik, Ton und Steuerung.']};
+const DECK_TEXT={'Azur-Deck':'Azurstern-Kriegerinnen mit vielen Schnellzaubern, dazu starke neutrale Monster.','Wächter-Deck':'Nur neutrale Karten: kräftige Monster und Zauber, die verbannen und zerstören.','Rissbund-Deck':'Finsternis-Krieger und Mystiker, die zwischen den Welten wandern.','Glutfunken-Deck':'Kleine Feuer-Bestien, die sich gegenseitig ins Spiel holen.','Sturmjungfern-Deck':'Geflügelte Bestien des Windes vom Himmelstempel.'};
+let K=[],byId={},X={decks:{},menues:[]};
+const status={ans:'bilder',sort:'typ',kFilter:'Alle',kArt:'Alle',dAkt:'',aAkt:'weltenriss',vAkt:'duell'};
+const slug=id=>id.replace(/_/g,'-'), ausSlug={};
+const ordne=(a,b)=>THEMEN.findIndex(t=>t.d===a.d)-THEMEN.findIndex(t=>t.d===b.d)||ART_ORD.indexOf(a.a)-ART_ORD.indexOf(b.a)||a.n.localeCompare(b.n,'de');
+const bildUrl=id=>`k/${encodeURIComponent(id)}.webp`;
+const rund=(id,gr)=>`<span class="rund" style="background-image:url('${bildUrl(id)}')${gr?`;width:${gr}px;height:${gr}px`:''}" aria-hidden="true"></span>`;
+const kk=(c,n,gross,akt)=>`<a class="k${akt?' akt':''}" href="#karte-${slug(c.id)}" title="${esc(c.n)}"><img src="${bildUrl(c.id)}" alt="${esc(c.n)}" loading="lazy" width="600" height="838">${n?`<i>×${n}</i>`:''}${c.ent?'<b class="ent">ENTWURF</b>':''}${gross?`<span>${esc(c.n)}</span>`:''}</a>`;
+const thema=d=>THEMEN.find(t=>t.d===d);
+const anzahl=(D,id)=>(D.main||{})[id]||(D.extra||{})[id]||0;
+const ansKnoepfe=()=>`<button class="knopf" data-ans="liste" aria-pressed="${status.ans==='liste'}" aria-label="Als Liste">☰</button><button class="knopf" data-ans="bilder" aria-pressed="${status.ans==='bilder'}" aria-label="Als Bilder">▦</button>`;
+
+function navMalen(r){
+  const ak=h=>r===h?' class="on"':'';
+  $('#nav').innerHTML=`<div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="#d9b765" stroke-width="2.6" aria-hidden="true"><rect x="3" y="10" width="15" height="12" rx="6"/><rect x="14" y="10" width="15" height="12" rx="6" stroke="#6fd6e8"/></svg>Chainbound</div>
+  <a href="#start"${ak('start')}>Startseite</a><a href="#karten"${ak('karten')}>Alle Karten</a><a href="#startdecks"${ak('startdecks')}>Startdecks</a>
+  <h6>Themendecks</h6>${THEMEN.map(t=>`<a href="#thema-${t.s}"${ak('thema-'+t.s)}>${rund(t.cov)}${t.d}</a>`).join('')}
+  <h6>Spiel</h6><a href="#arenen"${ak('arenen')}>Arenen</a><a href="#menues"${ak('menues')}>Menüs</a>`;
+}
+
+function markiere(s){
+  const lead=s.match(/^\s*•?\s*/)[0];s=s.slice(lead.length);
+  const lab=s.match(/^\([^)]*\):\s*/);if(lab)return esc(lead)+`<span class="m">${esc(lab[0])}</span>`+markiere(s.slice(lab[0].length));
+  if(/^Du kannst (jeden|den|diesen) /.test(s))return esc(lead+s);
+  const i=s.indexOf(':');if(i<0||i>220){const j=s.indexOf(';');return j>0&&j<220?esc(lead)+`<span class="c">${esc(s.slice(0,j+1))}</span>${esc(s.slice(j+1))}`:esc(lead+s)}
+  const vor=s.slice(0,i+1),nach=s.slice(i+1),j=nach.indexOf(';');
+  return esc(lead)+`<span class="b">${esc(vor)}</span>`+(j>=0?`<span class="c">${esc(nach.slice(0,j+1))}</span>${esc(nach.slice(j+1))}`:esc(nach));
+}
+function effekt(c){
+  return (c.e||'').split('\n').filter(Boolean).map(z=>{
+    if(z.startsWith('Nexus-Material:'))return `<p><span class="m">Nexus-Material:</span>${esc(z.slice(15))}</p>`;
+    const saetze=z.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)\s*/g)||[z];
+    return '<p>'+saetze.map(s=>markiere(s)).join('')+'</p>';
+  }).join('');
+}
+
+function seiteStart(){
+  const echt=K.filter(c=>c.a!=='Spielmarke');
+  return `<div class="hero"><img src="bilder/mondtempel_duell.webp" alt="Laufendes Duell in der Arena Mondtempel"><div><h1>Chainbound</h1><p>Die Kartendatenbank: alle Themendecks, jede Karte mit eigener Seite, dazu Startdecks, Arenen und Menüs.</p>
+  <div class="zahlen"><div><b>${echt.filter(c=>!c.ent).length}</b><span>Karten im Spiel</span></div><div><b>${K.filter(c=>c.ent).length}</b><span>Entwürfe</span></div><div><b>5</b><span>Themendecks</span></div><div><b>${Object.keys(X.decks).length}</b><span>Startdecks</span></div><div><b>5</b><span>Arenen</span></div></div></div></div>
+  <h2 class="abschn">Themendecks</h2><div class="themen">${THEMEN.map(t=>{const l=K.filter(c=>c.d===t.d);const vor=[t.cov,...l.filter(c=>c.id!==t.cov).slice(0,4).map(c=>c.id)].map(id=>byId[id]).filter(Boolean);
+    return `<a class="thema" href="#thema-${t.s}"><div class="o">${rund(t.cov)}<div><h3>${t.d}</h3><small>${l.length} Karten · ${t.d==='Spielmarken'?'Spielmarken':t.d==='Neutral'?'ohne Thema':t.ent?'Entwurf':'Themendeck'}</small></div></div><div class="f">${vor.map(c=>`<img src="${bildUrl(c.id)}" alt="" loading="lazy">`).join('')}</div></a>`}).join('')}</div>
+  <h2 class="abschn">Im Spiel</h2><div class="themen">
+   <a class="thema" href="#startdecks"><h3>Startdecks</h3><small>Die 5 fertigen Decks mit Kartenliste</small></a>
+   <a class="thema" href="#arenen"><h3>Arenen</h3><small>5 Spielfelder in je 5 Ansichten</small></a>
+   <a class="thema" href="#menues"><h3>Menüs</h3><small>${X.menues.length} Bilder aus dem Spiel</small></a></div>`;
+}
+
+function liste(l,art){
+  if(art==='raster')return `<div class="raster">${l.map(c=>kk(c)).join('')}</div>`;
+  return `<div style="overflow-x:auto"><table class="liste"><thead><tr><th></th><th>Name</th><th>Art</th><th class="aus">Eigenschaft</th><th class="n">ANG</th><th class="n">SCH</th><th class="n aus">Stufe</th></tr></thead><tbody>${l.map(c=>`<tr class="z"><td><a href="#karte-${slug(c.id)}" tabindex="-1"><img src="${bildUrl(c.id)}" alt="" loading="lazy"></a></td><td><a href="#karte-${slug(c.id)}">${esc(c.n)}</a></td><td>${esc(c.a)}</td><td class="aus">${esc(ATTR[c.at]||'–')}</td><td class="n">${c.atk??'–'}</td><td class="n">${c.sch??'–'}</td><td class="n aus">${c.st||(c.r?'Rang '+c.r:'–')}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function deckBlock(n,D){
+  const teil=o=>Object.entries(o||{}).map(([id,a])=>({c:byId[id],a})).filter(x=>x.c).sort((x,y)=>ordne(x.c,y.c));
+  const main=teil(D.main),extra=teil(D.extra),sum=l=>l.reduce((s,x)=>s+x.a,0);
+  const g=(t,l)=>l.length?`<div class="gruppe"><h3>${t}<span>${sum(l)}</span></h3><div class="raster">${l.map(x=>kk(x.c,x.a)).join('')}</div></div>`:'';
+  return `<div class="box" style="padding:18px"><div style="display:flex;gap:14px;align-items:center">${rund(D.cover,64)}<div><h3 style="font-size:24px">${esc(n)}</h3><small style="color:var(--mute)">${esc(DECK_TEXT[n]||'')} · ${sum(main)} Main-Deck · ${sum(extra)} Extra-Deck</small></div></div>
+   ${g('Monster',main.filter(x=>x.c.a==='Monster'))}${g('Zauber',main.filter(x=>x.c.a!=='Monster'))}${g('Extra-Deck',extra)}</div>`;
+}
+
+function seiteThema(t,tab){
+  const l=K.filter(c=>c.d===t.d);
+  const kopf=`<nav class="krumen"><a href="#start">Start</a> / <a href="#start">Themen</a> / ${esc(t.d)}</nav>
+   <div class="tabs"><button data-tab="karten" aria-pressed="${tab!=='decks'}">Thema</button><button data-tab="decks" aria-pressed="${tab==='decks'}">Startdecks</button></div>
+   <div class="kopf">${rund(t.cov)}<div><h1>${esc(t.d)}</h1><div class="unter">${l.length} Karten</div><span class="tag">${t.d==='Spielmarken'?'SPIELMARKEN':t.d==='Neutral'?'OHNE THEMA':'THEMENDECK'}</span>${t.ent?' <span class="tag" style="color:var(--cy)">ENTWURF</span>':''}<p>${esc(t.txt)}</p></div></div>`;
+  const mitThema=Object.entries(X.decks).map(([n,D])=>[n,D,Object.entries({...D.main,...D.extra}).reduce((s,[id,a])=>s+(byId[id]&&byId[id].d===t.d?a:0),0)]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]);
+  const seite=`<div class="seite"><div class="box"><h4>Weitere Themen</h4>${THEMEN.filter(x=>x!==t).map(x=>`<a class="zeile" href="#thema-${x.s}">${rund(x.cov)}<div><b>${x.d}</b><small>${K.filter(c=>c.d===x.d).length} Karten</small></div></a>`).join('')}</div>
+    ${mitThema.length?`<div class="box"><h4>Startdecks mit diesen Karten</h4>${mitThema.map(([n,D,z])=>`<a class="zeile" href="#startdecks" data-deck="${esc(n)}">${rund(D.cover)}<div><b>${esc(n)}</b><small>${z} Karten aus diesem Thema</small></div></a>`).join('')}</div>`:''}</div>`;
+  if(tab==='decks')return kopf+`<div class="dreier"><div>${mitThema.length?mitThema.map(([n,D])=>deckBlock(n,D)).join(''):'<p class="leer">Kein Startdeck nutzt dieses Thema.</p>'}</div>${seite}</div>`;
+  const art=status.ans==='bilder'?'raster':'tab';
+  let inhalt;
+  if(status.sort==='typ')inhalt=GRUPPEN.map(([g,f])=>{const x=l.filter(f).sort(ordne);return x.length?`<div class="gruppe"><h3>${g}<span>${x.length}</span></h3>${liste(x,art)}</div>`:''}).join('');
+  else{const x=[...l].sort(status.sort==='name'?(a,b)=>a.n.localeCompare(b.n,'de'):(a,b)=>(b.atk??-1)-(a.atk??-1));inhalt=`<div class="gruppe">${liste(x,art)}</div>`}
+  return kopf+`<div class="dreier"><div><div class="leiste">${ansKnoepfe()}
+   <label style="margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--mute)">Sortieren <select id="sort"><option value="typ"${status.sort==='typ'?' selected':''}>Karten-Typ</option><option value="name"${status.sort==='name'?' selected':''}>Name</option><option value="atk"${status.sort==='atk'?' selected':''}>ANG</option></select></label></div>${inhalt}</div>${seite}</div>`;
+}
+
+function seiteKarte(c){
+  const t=thema(c.d)||THEMEN[4], verw=K.filter(x=>x.d===c.d), i=verw.indexOf(c);
+  const ds=Object.entries(X.decks).map(([n,D])=>[n,anzahl(D,c.id)]).filter(x=>x[1]);
+  const w=[['Eigenschaft',ATTR[c.at]],['Typ',c.sp],['Karten-Typ',c.a==='Nexus'?'Nexus / Effekt':c.a],[c.r?'Nexus-Rang':'Stufe',c.r||c.st||null],['ANG',c.atk],['SCH (Direktschaden)',c.sch],['Thema',c.d]].filter(x=>x[1]!=null&&x[1]!=='');
+  return `<nav class="krumen"><a href="#start">Start</a> / <a href="#karten">Karten</a> / ${esc(c.n)}</nav>
+  <div class="tabs"><button aria-pressed="true">Karte</button><button data-geh="#thema-${t.s}" aria-pressed="false">Thema ${esc(t.d)}</button></div>
+  <div class="kseite"><div class="kbild"><img id="kimg" src="${bildUrl(c.id)}" alt="${esc(c.n)}">
+     <div class="anz">${Object.keys(X.decks).map(n=>{const z=anzahl(X.decks[n],c.id);return `<div>${esc(n.replace('-Deck',''))}<b class="${z?'ja':''}">${z||'–'}</b></div>`}).join('')}</div>
+     <p style="font-size:13px;color:var(--mute);margin:6px 0 0">Anzahl in den Startdecks</p></div>
+   <div class="ktext">${c.ent?`<p class="hinw"><b>Entwurf – noch nicht im Spiel.</b> ${esc(c.hinweis||'')}</p>`:''}<h1>${esc(c.n)}</h1><div class="typ">${esc(c.t||c.a)}</div><div class="eff">${effekt(c)||'<p>Keine Effekte.</p>'}</div>
+     <div class="legende"><span>Bedingung / Auslöser</span><span class="c">Kosten</span></div>
+     <div class="werte">${w.map(([a,b])=>`<div><small>${esc(a.toUpperCase())}</small><b>${a==='Thema'?`<a href="#thema-${t.s}">${esc(b)}</a>`:esc(b)}</b></div>`).join('')}</div>
+     <div class="vorzur"><a class="knopf" href="#karte-${slug(verw[(i-1+verw.length)%verw.length].id)}" aria-label="Vorherige Karte im Thema">‹</a><a class="knopf" href="#karte-${slug(verw[(i+1)%verw.length].id)}" aria-label="Nächste Karte im Thema">›</a><span style="align-self:center;color:var(--mute);font-size:14px">Karte ${i+1} von ${verw.length} in ${esc(c.d)}</span></div></div>
+   <div class="seite"><div class="box"><a class="zeile" href="#thema-${t.s}" style="border:0">${rund(t.cov)}<div><b>${esc(t.d)}</b><small>${t.d==='Neutral'?'OHNE THEMA':t.d==='Spielmarken'?'SPIELMARKEN':'THEMENDECK'} · ${verw.length} Karten</small></div></a>
+     <div class="streifen" id="streifen">${verw.map(x=>kk(x,0,false,x===c)).join('')}</div></div>
+     ${ds.length?`<div class="box"><h4>In Startdecks</h4>${ds.map(([n,z])=>`<a class="zeile" href="#startdecks" data-deck="${esc(n)}">${rund(X.decks[n].cover)}<div><b>${esc(n)}</b></div><em>×${z}</em></a>`).join('')}</div>`:''}</div></div>`;
+}
+
+function seiteDecks(){
+  const namen=Object.keys(X.decks);if(!namen.includes(status.dAkt))status.dAkt=namen[0];
+  return `<nav class="krumen"><a href="#start">Start</a> / Startdecks</nav><h1 class="titel" style="margin-bottom:6px">Startdecks</h1><p style="color:var(--mute);margin:0 0 16px">Diese fünf Decks sind im Spiel hinterlegt. Die Zahl an der Karte zeigt, wie oft sie im Deck ist.</p>
+  <div class="chips" id="dwahl" style="margin-bottom:18px">${namen.map(n=>`<button class="chip" data-v="${esc(n)}" aria-pressed="${n===status.dAkt}">${esc(n)}</button>`).join('')}</div>${deckBlock(status.dAkt,X.decks[status.dAkt])}`;
+}
+const ARTF={Alle:()=>1,Entwürfe:c=>c.ent,Monster:c=>c.a==='Monster',Nexus:c=>c.a==='Nexus',Zauber:c=>/zauber/i.test(c.a)};
+function seiteKarten(){
+  const D=['Alle',...THEMEN.map(t=>t.d)];
+  const l=K.filter(c=>(status.kFilter==='Alle'||c.d===status.kFilter)&&ARTF[status.kArt](c));
+  return `<nav class="krumen"><a href="#start">Start</a> / Karten</nav><h1 class="titel">Alle Karten</h1>
+  <div class="chips" id="kf" style="margin-bottom:10px">${D.map(d=>`<button class="chip" data-v="${d}" aria-pressed="${d===status.kFilter}">${d}<small>${K.filter(c=>d==='Alle'||c.d===d).length}</small></button>`).join('')}</div>
+  <div class="leiste"><div class="chips" id="ka">${Object.keys(ARTF).map(a=>`<button class="chip" data-v="${a}" aria-pressed="${a===status.kArt}">${a}</button>`).join('')}</div>
+   <span style="margin-left:auto;display:flex;gap:6px">${ansKnoepfe()}</span></div>
+  <p style="color:var(--mute);margin:0 0 12px">${l.length} Karten</p>${l.length?(status.ans==='bilder'?`<div class="raster gross">${l.map(c=>kk(c,0,true)).join('')}</div>`:liste(l,'tab')):'<p class="leer">Keine Karte passt.</p>'}`;
+}
+function seiteArenen(){
+  const a=ARENEN.find(x=>x[0]===status.aAkt),v=ANSICHTEN.find(x=>x[0]===status.vAkt);
+  return `<nav class="krumen"><a href="#start">Start</a> / Arenen</nav><h1 class="titel">Arenen</h1>
+  <div class="chips" id="aw">${ARENEN.map(x=>`<button class="chip" data-v="${x[0]}" aria-pressed="${x[0]===status.aAkt}">${x[1]}</button>`).join('')}</div>
+  <figure class="buehne" style="margin:16px 0 0"><img id="abild" src="bilder/${a[0]}_${v[0]}.webp" alt="${a[1]} – ${v[1]}"><p><b style="color:var(--ink);font-family:Cinzel,serif">${a[1]}</b> – ${a[2]}. ${v[2]}</p></figure>
+  <div class="ansichten" id="av">${ANSICHTEN.map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===status.vAkt}"><img src="bilder/${a[0]}_${k}.webp" alt="" loading="lazy"><span>${t}</span></button>`).join('')}</div>`;
+}
+const menuListe=()=>X.menues.filter(m=>MENUS[m]);
+function seiteMenues(){
+  return `<nav class="krumen"><a href="#start">Start</a> / Menüs</nav><h1 class="titel">Menüs</h1><div class="mgrid" id="mg">${menuListe().map((m,i)=>`<button data-i="${i}"><img src="bilder/m_${m}.webp" alt="${esc(MENUS[m][0])}" loading="lazy"><b>${esc(MENUS[m][0])}</b><span>${esc(MENUS[m][1])}</span></button>`).join('')}</div>`;
+}
+
+let tab='karten',letzte='';
+function route(){
+  const h=location.hash.slice(1)||'start';let html;
+  const kc=h.startsWith('karte-')?byId[ausSlug[h.slice(6)]]:null;
+  if(h.startsWith('karte-'))html=kc?seiteKarte(kc):'<p class="leer">Diese Karte gibt es nicht.</p>';
+  else if(h.startsWith('thema-')){const t=THEMEN.find(x=>x.s===h.slice(6));html=t?seiteThema(t,tab):'<p class="leer">Dieses Thema gibt es nicht.</p>'}
+  else html=({karten:seiteKarten,startdecks:seiteDecks,arenen:seiteArenen,menues:seiteMenues}[h]||seiteStart)();
+  $('#view').innerHTML=html;navMalen(kc?'thema-'+(thema(kc.d)||THEMEN[4]).s:h);
+  document.title=(kc?kc.n+' – ':'')+'Chainbound – Kartendatenbank';
+  if(letzte!==h){scrollTo(0,0);const s=$('#streifen .akt');if(s){const st=$('#streifen');st.scrollLeft=s.offsetLeft-st.clientWidth/2+s.clientWidth/2}}
+  letzte=h;
+}
+addEventListener('hashchange',()=>{tab='karten';route()});
+
+$('#view').addEventListener('click',e=>{
+  const b=e.target.closest('button,a[data-deck],#kimg,#abild');if(!b)return;
+  if(b.dataset.deck){status.dAkt=b.dataset.deck;return}
+  if(b.dataset.geh){location.hash=b.dataset.geh;return}
+  if(b.id==='kimg'){bild([[b.src,b.alt]],0);return}
+  if(b.id==='abild'){bild(ARENEN.flatMap(a=>ANSICHTEN.map(v=>[`bilder/${a[0]}_${v[0]}.webp`,`${a[1]} – ${v[1]}`])),ARENEN.findIndex(a=>a[0]===status.aAkt)*5+ANSICHTEN.findIndex(v=>v[0]===status.vAkt));return}
+  if(b.dataset.tab){tab=b.dataset.tab;route();return}
+  if(b.dataset.ans){status.ans=b.dataset.ans;try{localStorage.setItem('cb_ansicht',status.ans)}catch(_){}route();return}
+  const p=b.parentElement.id;
+  if(p==='dwahl')status.dAkt=b.dataset.v;else if(p==='kf')status.kFilter=b.dataset.v;else if(p==='ka')status.kArt=b.dataset.v;
+  else if(p==='aw')status.aAkt=b.dataset.v;else if(p==='av')status.vAkt=b.dataset.v;
+  else if(p==='mg'){const l=menuListe();bild(l.map(m=>[`bilder/m_${m}.webp`,MENUS[m][0]]),+b.dataset.i);return}else return;
+  route();
+});
+$('#view').addEventListener('change',e=>{if(e.target.id==='sort'){status.sort=e.target.value;route()}});
+
+let bl=[],bi=0;
+function bild(l,i){bl=l;bi=(i+l.length)%l.length;$('#bvimg').src=bl[bi][0];$('#bvimg').alt=bl[bi][1];$('#bvt').textContent=bl[bi][1];$('#bvp').hidden=$('#bvx').hidden=l.length<2;$('#bv').classList.add('on');document.body.style.overflow='hidden';$('#bvzu').focus({preventScroll:true})}
+function bildZu(){$('#bv').classList.remove('on');bl=[];document.body.style.overflow=''}
+$('#bvzu').onclick=bildZu;$('#bvp').onclick=()=>bild(bl,bi-1);$('#bvx').onclick=()=>bild(bl,bi+1);$('#bv').onclick=e=>{if(e.target.id==='bv'||e.target.parentElement===$('#bv'))bildZu()};
+document.addEventListener('keydown',e=>{
+  if(bl.length){if(e.key==='Escape')bildZu();if(e.key==='ArrowLeft')bild(bl,bi-1);if(e.key==='ArrowRight')bild(bl,bi+1);return}
+  if(location.hash.startsWith('#karte-')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){const a=document.querySelectorAll('.vorzur a');if(e.key==='ArrowLeft'&&a[0])location.hash=a[0].getAttribute('href');if(e.key==='ArrowRight'&&a[1])location.hash=a[1].getAttribute('href')}});
+
+let sel=-1;
+function suche(){const q=$('#q').value.trim().toLowerCase(),t=$('#treffer');sel=-1;
+  if(!q){t.classList.remove('on');return}
+  const l=K.filter(c=>c.n.toLowerCase().includes(q)||(c.t||'').toLowerCase().includes(q)).slice(0,12);
+  t.innerHTML=l.length?l.map(c=>`<a href="#karte-${slug(c.id)}" role="option"><img src="${bildUrl(c.id)}" alt=""><span>${esc(c.n)}<small>${esc(c.d)} · ${esc(c.a)}</small></span></a>`).join(''):'<p style="padding:10px;margin:0;color:var(--mute)">Keine Karte gefunden.</p>';t.classList.add('on')}
+$('#q').oninput=suche;
+$('#q').addEventListener('keydown',e=>{const a=[...document.querySelectorAll('#treffer a')];if(!a.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a.forEach((x,i)=>x.classList.toggle('sel',i===sel))}
+  if(e.key==='Enter'){location.hash=(a[sel]||a[0]).getAttribute('href');$('#q').value='';suche();$('#q').blur()}
+  if(e.key==='Escape'){$('#q').value='';suche()}});
+$('#treffer').addEventListener('click',()=>{$('#q').value='';setTimeout(suche,0)});
+document.addEventListener('click',e=>{if(!e.target.closest('.such'))$('#treffer').classList.remove('on')});
+
+try{const a=localStorage.getItem('cb_ansicht');if(a==='liste'||a==='bilder')status.ans=a}catch(_){}
+navMalen(location.hash.slice(1)||'start');
+const DT=window.CB_DATEN;
+(DT?Promise.resolve([DT.karten,DT.extra,DT.entwuerfe||[]]):Promise.all([fetch('karten.json').then(r=>r.json()),fetch('extra.json').then(r=>r.json()),fetch('entwuerfe.json').then(r=>r.json()).catch(()=>[])])).then(([d,x,e])=>{
+  K=[...d,...e].sort(ordne);K.forEach(c=>{byId[c.id]=c;ausSlug[slug(c.id)]=c.id});X=x;route();
+}).catch(()=>{$('#view').innerHTML='<p class="leer">Die Karten konnten nicht geladen werden. Bitte Seite neu laden.</p>'});
+}
+</script>
+</body>
+</html>
