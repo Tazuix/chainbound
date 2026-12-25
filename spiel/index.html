@@ -5,7 +5,7 @@ label{display:block;text-align:left;margin:24px 0 6px;font-size:15px;color:#a9b2
 :focus-visible{outline:2px solid #5fe4ff;outline-offset:3px}#m{min-height:27px;margin-top:14px;color:#ffb4b4}#b{height:4px;background:#5fe4ff;width:0;margin-top:8px;transition:width .2s}</style></head><body>
 <form><svg viewBox="20 2 160 108" fill="none" stroke-width="11" aria-hidden="true"><path d="M72 8l48 48-48 48-48-48z" stroke="#eec27a"/><path d="M128 8l48 48-48 48-48-48z" stroke="#cfe0ff"/><path d="M96 32l24 24-12 12" stroke="#eec27a"/></svg><h1>Nur für Eingeladene</h1><p>Gib das Passwort ein, das du bekommen hast.</p><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" required autofocus><button>Öffnen</button><div id="m" role="status"></div><div id="b"></div></form>
 <script>
-const S=Uint8Array.from(atob("zrDLOWMCXBFCMjV6EJ6ynw=="),c=>c.charCodeAt(0)),$=i=>document.getElementById(i),f=document.querySelector("form"),K="cb"+"zrDLOW";
+const S=Uint8Array.from(atob("LRy9lP2Rra3gO6jpUw57+Q=="),c=>c.charCodeAt(0)),$=i=>document.getElementById(i),f=document.querySelector("form"),K="cb"+"LRy9lP";
 const hol=async(k,n)=>{const r=await fetch("d/"+n+".bin");if(!r.ok)throw new Error("netz");const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12))};
 async function auf(k){const s=JSON.parse(new TextDecoder().decode(await hol(k,0)));$("m").style.color="#a9b2d8";$("m").textContent="Seite wird geladen …";let fertig=0;const u={},L=s.liste.filter(x=>x[0]!==s.film);
 await Promise.all(L.map(async([n,a])=>{u[n]=URL.createObjectURL(new Blob([await hol(k,n)],{type:a}));$("b").style.width=100*++fertig/L.length+"%"}));
